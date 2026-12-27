@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RISC-V pipeline</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/public/base.css"><link rel="stylesheet" href="/public/style.css">
+</head><body>
+<header><h1>RISC-V pipeline</h1><div class="pick"><label for="which">Program</label><select id="which"></select></div></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <div class="two">
+    <section><div class="bar"><h2>Pipeline</h2><div class="acts"><label class="on"><input id="fwd" type="checkbox" checked>Bypass</label><label class="on"><input id="pre" type="checkbox" checked>Branch prediction</label></div></div>
+      <div id="pipe" class="art" tabindex="0" role="region" aria-label="Pipeline diagram"></div>
+      <div class="bar low"><p id="where" class="hint"></p><div class="acts"><button id="back" type="button" class="quiet">Earlier</button><button id="next" type="button" class="quiet">Later</button></div></div></section>
+    <section><h2><label for="code">Assembly code</label></h2><textarea id="code" spellcheck="false" autocapitalize="off"></textarea><h2 class="gap">Registers</h2><div id="regs"></div></section>
+  </div>
+</main>
+<script type="module" src="/public/app.js"></script>
+</body></html>

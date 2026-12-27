@@ -1,0 +1,5 @@
+// Runs every example program on four versions of the processor. Writes report/results.json.
+import { writeFileSync } from 'node:fs'; import { assemble } from '../src/asm.js'; import { Pipeline } from '../src/cpu.js'; import { PROGRAMS } from '../src/programs.js';
+const modes = [[false, 'none'], [true, 'none'], [false, 'two'], [true, 'two']], rows = PROGRAMS.map(([name, src, data]) => ({ name, runs: modes.map(([forward, predict]) => { const p = new Pipeline(assemble(src), { forward, predict, data }).run(); return { cycles: p.cycle, count: p.count, stalls: p.stalls, flushed: p.flushed, branches: p.branches, missed: p.missed, cpi: p.cycle / p.count }; }) }));
+const mean = modes.map((_, k) => Math.exp(rows.reduce((a, r) => a + Math.log(r.runs[k].cpi), 0) / rows.length)); writeFileSync('report/results.json', JSON.stringify({ rows, mean }));
+console.table(rows.map((r) => ({ name: r.name, n: r.runs[0].count, basic: r.runs[0].cpi, bypass: r.runs[1].cpi, predict: r.runs[2].cpi, both: r.runs[3].cpi, miss: r.runs[3].missed / r.runs[3].branches }))); console.log(mean);
